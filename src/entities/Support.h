@@ -7,10 +7,12 @@ class Support : public Entity {
 private:
     int mana;
     int max_mana;
+    int faith;
+    int max_faith;
 
 public:
-    Support(string n, int h, int MaxHP, int atk, int def, int m, int MaxMana)
-        : Entity(n, h, MaxHP, atk, def), mana(m), max_mana(MaxMana) {}
+    Support(string n, int h, int MaxHP, int atk, int def, int m, int maxMana, int f, int maxFaith)
+        : Entity(n, h, MaxHP, atk, def), mana(m), max_mana(maxMana), faith(f), max_faith(maxFaith) {}
 
     int getMana() const override { return mana; }
     int getMaxMana() const { return max_mana; }

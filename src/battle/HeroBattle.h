@@ -10,5 +10,6 @@ bool executeArcherBattle(Entity*, Entity*, std::vector<Entity*>&);
 bool executeMageBattle(Entity*, Entity*, std::vector<Entity*>&);
 bool executeHunterBattle(Entity*, Entity*, std::vector<Entity*>&);
 bool executeBerserkerBattle(Entity*, Entity*, std::vector<Entity*>&);
+bool executeSummonerBattle(Entity*, Entity*, std::vector<Entity*>&);
 
 #endif

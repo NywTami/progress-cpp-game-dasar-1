@@ -13,8 +13,8 @@ private:
     void gainRage(int amount);
 
 public:
-    Berserker(string n, int h, int MaxHP, int atk)
-        : Entity(n, h, MaxHP, atk, 0), rage(0), max_rage(300),
+    Berserker(string n, int h, int MaxHP, int atk, int rage, int maxRage)
+        : Entity(n, h, MaxHP, atk, 0), rage(rage), max_rage(maxRage),
           berserk_turns_remaining(0) {}
 
     int getRage() const { return rage; }

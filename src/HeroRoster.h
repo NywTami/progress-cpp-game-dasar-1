@@ -20,15 +20,16 @@ public:
         int resource_amount;
         int max_resource;
     } HERO_SPECS[] = {
-        {"Support", 100, 100, 20, 15, "mana", 50, 50},
-        {"Knight", 120, 120, 18, 25, "faith", 60, 60},
-        {"Archer", 90, 90, 25, 12, "arrows", 10, 60},
-        {"Mage", 80, 80, 30, 10, "mana", 50, 50},
-        {"Hunter", 95, 95, 22, 14, "energy", 40, 40},
-        {"Berserker", 130, 130, 35, 0, "rage", 0, 300},
+        {"Archer", 90, 90, 25, 12, "Arrows", 10, 10,},
+        {"Berserker", 130, 130, 35, 0, "Rage", 0, 300},
+        {"Hunter", 95, 95, 22, 14, "Energy", 40, 40},
+        {"Knight", 120, 120, 18, 25, "Faith", 60, 60},
+        {"Mage", 80, 80, 30, 10, "Mana", 50, 50},
+        {"Summoner", 70, 70, 40, 15, "Soul", 3, 3},
+        {"Support", 100, 100, 20, 15, "Mana", 50, 50},
     };
     
-    static constexpr int HERO_COUNT = 6;
+    static constexpr int HERO_COUNT = 7;
     
     static Entity* createHero(int hero_index, const std::string& custom_name);
     static void listAvailableHeroes();

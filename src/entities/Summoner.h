@@ -5,16 +5,16 @@
 
 class Summoner : public Entity {
 private:
-    int mana;
-    int max_mana;
+    int soul;
+    int max_soul;
     int summon_count;      // Active summons
 
 public:
-    Summoner(string n, int h, int MaxHP, int atk, int def, int m, int max_m)
-        : Entity(n, h, MaxHP, atk, def), mana(m), max_mana(max_m), summon_count(0) {}
+    Summoner(string n, int h, int MaxHP, int atk, int def, int s, int max_soul, int sc)
+        : Entity(n, h, MaxHP, atk, def), soul(s), max_soul(max_soul), summon_count(sc) {}
 
-    int getMana() const override { return mana; }
-    int getMaxMana() const { return max_mana; }
+    int getSoul() const { return soul; }
+    int getMaxSoul() const { return max_soul; }
     int getSummonCount() const { return summon_count; }
 
     void serang(Entity* target) override;

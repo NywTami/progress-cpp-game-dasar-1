@@ -81,9 +81,9 @@ Monster* Progression::createMonsterForFloor(int floor_num) {
 vector<Entity*> Progression::displayHeroSelectionMenu() {
     vector<Entity*> roster;
     
-    cout << "\n===============================================================================================\n";
-    cout << "==========                    Pemilihan 3 Hero Pertarungan                     ==========\n";
-    cout << "===============================================================================================\n\n";
+    cout << "\n=================================================================================================\n";
+    cout << "==========                    Pemilihan 3 Hero Pertarungan                             ==========\n";
+    cout << "=================================================================================================\n\n";
     
     cout << "=== Daftar Hero Tersedia ===\n";
     for (int i = 0; i < HeroRoster::HERO_COUNT; i++) {
@@ -91,8 +91,9 @@ vector<Entity*> Progression::displayHeroSelectionMenu() {
         cout << i + 1 << ". " << spec.name 
              << " | HP: " << spec.max_hp 
              << " | ATK: " << spec.attack 
-             << " | DEF: " << spec.defense 
-             << " | Resource: " << spec.primary_resource << "\n";
+             << " | DEF: " << spec.defense
+             << " | " << spec.primary_resource << ": "
+             << spec.resource_amount << "/" << spec.max_resource << "\n";
     }
     cout << "\n";
     

@@ -9,6 +9,7 @@
 #include "entities/Mage.h"
 #include "entities/Hunter.h"
 #include "entities/Berserker.h"
+#include "entities/Summoner.h"
 
 using namespace std;
 
@@ -28,6 +29,8 @@ void executeHeroTurn(Entity* hero, Entity* monster, vector<Entity*>& active_rost
             valid = executeHunterBattle(hero, monster, active_roster);
         } else if (auto* berserker = dynamic_cast<Berserker*>(hero)) {
             valid = executeBerserkerBattle(hero, monster, active_roster);
+        } else if (auto* summoner = dynamic_cast<Summoner*>(hero)) {
+            valid = executeSummonerBattle(hero, monster, active_roster);
         } else {
             cout << "❌ Hero type tidak dikenali.\n";
             return;

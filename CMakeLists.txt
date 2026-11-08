@@ -7,12 +7,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(BattleGame
     src/main.cpp
     src/entities/Entity.cpp
-    src/entities/Support.cpp
-    src/entities/Mage.cpp
-    src/entities/Knight.cpp
     src/entities/Archer.cpp
     src/entities/Berserker.cpp
     src/entities/Hunter.cpp
+    src/entities/Knight.cpp
+    src/entities/Mage.cpp
+    src/entities/Summoner.cpp
+    src/entities/Support.cpp
     src/entities/Monster.cpp
     src/Progression.cpp
     src/HeroRoster.cpp

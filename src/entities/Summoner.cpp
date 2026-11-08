@@ -8,73 +8,63 @@ void Summoner::serang(Entity* target) {
 }
 
 void Summoner::basicAttack(Entity* target) {
-    cout << "\n⚔️ " << nama << " melempar sihir dasar pada " << target->getNama() << "!\n";
-    int damage = attack_power / 2;  // Summoner basic attack weaker, relies on summons
-    target->terimaDamage(damage);
+    cout << "\n✨ " << nama << " menyerang " << target->getNama() << " dengan sihir dasar!\n";
+    target->terimaDamage(attack_power);
 }
 
 void Summoner::summonAlly(Entity* target) {
-    const int biaya_mana = 30;
+    const int biaya_soul = 30;
     
-    if (mana < biaya_mana) {
-        cout << "\n⚠️ " << nama << " tidak memiliki cukup mana untuk Summon Ally! "
-             << "(Mana: " << mana << "/" << max_mana << ")\n";
+    if (soul < biaya_soul) {
+        cout << "\n⚠️ " << nama << " tidak memiliki cukup soul untuk Summon Ally! "
+             << "(Soul: " << soul << "/" << max_soul << ")\n";
         return;
     }
-
-    mana -= biaya_mana;
+    
+    soul -= biaya_soul;
     summon_count++;
+    cout << "\n🐉 " << nama << " memanggil sekutu! (Soul: " << soul << "/" << max_soul 
+         << " | Summons: " << summon_count << ")\n";
     
-    cout << "\n✨ " << nama << " memanggil sekutu magical! Summon ke-" << summon_count 
-         << " (Sisa Mana: " << mana << "/" << max_mana << ")\n";
-    
-    // Summon deals damage
-    int summon_damage = attack_power * 60 / 100;
-    cout << "🐉 Sekutu menyerang " << target->getNama() << "!\n";
-    target->terimaDamage(summon_damage);
+    int damage = (int)(attack_power * 1.3);
+    target->terimaDamage(damage);
 }
 
 void Summoner::arcaneBurst(Entity* target) {
-    const int biaya_mana = 25;
+    const int biaya_soul = 25;
     
-    if (mana < biaya_mana) {
-        cout << "\n⚠️ " << nama << " tidak memiliki cukup mana untuk Arcane Burst! "
-             << "(Mana: " << mana << "/" << max_mana << ")\n";
+    if (soul < biaya_soul) {
+        cout << "\n⚠️ " << nama << " tidak memiliki cukup soul untuk Arcane Burst! "
+             << "(Soul: " << soul << "/" << max_soul << ")\n";
         return;
     }
-
-    mana -= biaya_mana;
-    cout << "\n💥 " << nama << " mengeluarkan ledakan sihir pada " << target->getNama() 
-         << "! (Sisa Mana: " << mana << "/" << max_mana << ")\n";
     
-    int arcane_damage = attack_power * 120 / 100;
-    target->terimaDamage(arcane_damage);
+    soul -= biaya_soul;
+    cout << "\n⚡ " << nama << " melepaskan Arcane Burst! (Soul: " << soul << "/" << max_soul << ")\n";
+    
+    int damage = (int)(attack_power * 1.8);
+    target->terimaDamage(damage);
 }
 
 void Summoner::manaShield() {
-    const int biaya_mana = 15;
+    const int biaya_soul = 15;
     
-    if (mana < biaya_mana) {
-        cout << "\n⚠️ " << nama << " tidak memiliki cukup mana untuk Mana Shield! "
-             << "(Mana: " << mana << "/" << max_mana << ")\n";
+    if (soul < biaya_soul) {
+        cout << "\n⚠️ " << nama << " tidak memiliki cukup soul untuk Mana Shield! "
+             << "(Soul: " << soul << "/" << max_soul << ")\n";
         return;
     }
-
-    mana -= biaya_mana;
-    cout << "\n🛡️ " << nama << " menciptakan perisai sihir! Defense terlindungi sementara. "
-         << "(Sisa Mana: " << mana << "/" << max_mana << ")\n";
     
-    // Temporary defense buff (duration 3 turns)
-    StatusEffect shield("Mana Shield", EffectType::Buff, TargetStat::DefensePoints, 20, 3);
-    applyEffect(shield);
+    soul -= biaya_soul;
+    defense += 15;
+    cout << "\n🛡️ " << nama << " mengaktifkan Mana Shield! Defense +15 (Defense: " << defense 
+         << " | Soul: " << soul << "/" << max_soul << ")\n";
 }
 
 void Summoner::regenMana(int amount) {
-    mana += amount;
-    if (mana > max_mana) {
-        mana = max_mana;
+    soul += amount;
+    if (soul > max_soul) {
+        soul = max_soul;
     }
-
-    cout << "\n✨ " << nama << " regenerasi mana +" << amount
-         << " (Mana: " << mana << "/" << max_mana << ")\n";
+    cout << "\n✨ " << nama << " meregenerasi soul! (Soul: " << soul << "/" << max_soul << ")\n";
 }

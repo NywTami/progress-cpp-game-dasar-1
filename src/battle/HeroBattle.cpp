@@ -9,6 +9,7 @@
 #include "entities/Mage.h"
 #include "entities/Hunter.h"
 #include "entities/Berserker.h"
+#include "entities/Summoner.h"
 
 using namespace std;
 
@@ -192,5 +193,25 @@ bool executeBerserkerBattle(Entity* entity, Entity* monster, vector<Entity*>&) {
         if (hero->getRage() < 30) { cout << "❌ Rage tidak cukup (butuh 30).\n"; return false; }
         hero->selfHeal();
     }
+    return true;
+}
+
+bool executeSummonerBattle(Entity* entity, Entity* monster, vector<Entity*>&) {
+    auto* hero = dynamic_cast<Summoner*>(entity);
+    showHeader(hero, "Soul", hero->getSoul(), hero->getMaxSoul());
+    cout << "\n1. Basic Attack\n2. Summon Ally (30 soul)\n3. Arcane Burst (25 soul)\n4. Mana Shield (15 soul)\n5. Regen Soul\nPilihan: ";
+    const int action = readChoice(1, 5);
+    if (action < 0) return false;
+    if (action == 1) hero->serang(monster);
+    else if (action == 2) {
+        if (hero->getSoul() < 30) { cout << "❌ Soul tidak cukup (butuh 30).\n"; return false; }
+        hero->summonAlly(monster);
+    } else if (action == 3) {
+        if (hero->getSoul() < 25) { cout << "❌ Soul tidak cukup (butuh 25).\n"; return false; }
+        hero->arcaneBurst(monster);
+    } else if (action == 4) {
+        if (hero->getSoul() < 15) { cout << "❌ Soul tidak cukup (butuh 15).\n"; return false; }
+        hero->manaShield();
+    } else hero->regenMana(20);
     return true;
 }

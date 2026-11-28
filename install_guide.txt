@@ -1,0 +1,56 @@
+=== CARA MENGINSTALL G++ (C++ COMPILER) ===
+
+Option 1: Menggunakan WinLibs (RECOMMENDED)
+--------------------------------------------
+1. Download file ini:
+   https://github.com/brechtsanders/winlibs_mingw/releases/download/16.2.0posix-23.1.3-14.0.0-ucrt-r3/winlibs-x86_64-posix-seh-gcc-16.2.0-mingw-w64ucrt-14.0.0-r3.zip
+
+2. Extract ke C:\ (akan jadi C:\mingw64)
+
+3. Tambahkan ke PATH:
+   - Buka Windows Search, ketik "Environment Variables"
+   - Klik "Edit the system environment variables"
+   - Klik "Environment Variables..."
+   - Di "User variables", pilih "Path", klik "Edit"
+   - Klik "New", tambahkan: C:\mingw64\bin
+   - Klik OK pada semua dialog
+
+4. Restart Command Prompt/PowerShell
+
+5. Test dengan: g++ --version
+
+Option 2: Menggunakan winget (sudah pernah dijalankan)
+-------------------------------------------------------
+winget install --id BrechtSanders.WinLibs.POSIX.UCRT
+winget install --id MartinStorsjo.LLVM-MinGW.UCRT
+
+Setelah install, restart PowerShell dan test:
+g++ --version
+
+Option 3: Menggunakan Online Compiler
+--------------------------------------
+Jika tidak ingin install compiler lokal:
+
+1. Buka: https://onlinegdb.com/online_c++_compiler
+2. Copy isi file rpg_game.cpp
+3. Paste ke editor online
+4. Klik "Run"
+
+=== CARA MENJALANKAN SETELAH INSTALL G++ ===
+
+1. Buka PowerShell di folder D:\WEB\c++
+2. Jalankan:
+   g++ -std=c++17 -o rpg_game.exe rpg_game.cpp
+3. Jalankan game:
+   .\rpg_game.exe
+
+=== KONTEN GAME ===
+
+Game RPG dengan fitur:
+- 3 Class: Warrior, Mage, Rogue
+- Turn-based combat
+- Level system
+- Inventory & equipment
+- Merchant system
+- Save/Load game
+- 9 lokasi berbeda

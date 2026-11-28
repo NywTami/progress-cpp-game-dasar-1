@@ -1,0 +1,74 @@
+Create a C++ terminal-based RPG game with the following specifications:
+
+GAME OVERVIEW:
+- A classic turn-based RPG with combat, character progression, and inventory management
+- Run in Windows terminal with smooth performance
+- Zero compilation errors and runtime errors
+
+SYSTEM REQUIREMENTS:
+- Modern C++17 or C++20
+- Single executable file
+- Clean, modular code structure
+- Cross-platform compatible (Windows focus for terminal)
+
+CORE FEATURES:
+1. Character System:
+   - Player stats: HP, MP, Attack, Defense, Experience, Level
+   - Class selection (Warrior, Mage, Rogue)
+   - Level-up system with stat increases
+   - Skill tree for each class
+
+2. Combat System:
+   - Turn-based combat
+   - Player attacks, special abilities, healing
+   - Enemy AI with different difficulty levels
+   - Critical hits and miss chances
+   - Visual combat feedback in terminal
+
+3. Progression System:
+   - Experience points and leveling
+   - Health/Mana potions and equipment
+   - Equipment system (weapon, armor, accessories)
+   - Gold currency and merchant system
+
+4. World/Exploration:
+   - Map system with multiple locations
+   - Random encounters
+   - Town with merchant and inn
+   - Dungeon/combat areas
+
+TECHNICAL REQUIREMENTS:
+- Use console APIs for clean screen clearing (Windows: system("cls"), Unix: system("clear"))
+- No external dependencies beyond standard library
+- Error handling for all user inputs
+- Clean UI with borders, headers, and formatted output
+- Save/load game state to file
+- Sound effects using simple ASCII characters or text descriptions
+
+ERROR PREVENTION:
+- Input validation for all menu selections
+- Null pointer checks for dynamic objects
+- Array/bounds checking for all collections
+- Resource cleanup with proper destructors
+- Memory management with smart pointers where appropriate
+
+CODE STRUCTURE:
+- Main.cpp - Game loop and entry point
+- Character.h/cpp - Base character and player classes
+- Enemy.h/cpp - Enemy classes and AI
+- Combat.h/cpp - Combat logic
+- Inventory.h/cpp - Item and inventory management
+- Game.h/cpp - Main game state management
+- Utils.h/cpp - Helper functions (clear screen, input validation)
+
+OUTPUT FORMAT:
+- Clean terminal output with boxes and separators
+- Progress bars for HP/MP using unicode characters
+- Color-coded text using ANSI escape codes (with fallback)
+- Responsive text-based combat logs
+
+TARGET FRAMEWORK:
+- Simple, clean architecture
+- Object-oriented design with proper inheritance
+- No circular dependencies
+- easily extensible for future features

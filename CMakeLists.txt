@@ -1,24 +1,29 @@
 cmake_minimum_required(VERSION 3.15)
-project(BattleGame)
+project(RPGGame)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(BattleGame
+# Add executable
+add_executable(rpg_game
     src/main.cpp
-    src/entities/Entity.cpp
-    src/entities/Archer.cpp
-    src/entities/Berserker.cpp
-    src/entities/Hunter.cpp
-    src/entities/Knight.cpp
-    src/entities/Mage.cpp
-    src/entities/Summoner.cpp
-    src/entities/Support.cpp
-    src/entities/Monster.cpp
-    src/Progression.cpp
-    src/HeroRoster.cpp
-    src/battle/HeroTurn.cpp
-    src/battle/HeroBattle.cpp
+    src/Utils.cpp
+    src/Character.cpp
+    src/Enemy.cpp
+    src/Combat.cpp
+    src/Inventory.cpp
+    src/Game.cpp
 )
 
-target_include_directories(BattleGame PRIVATE src src/entities src/battle)
+# Include directories
+target_include_directories(rpg_game PRIVATE include)
+
+# Compiler warnings
+if(MSVC)
+    target_compile_options(rpg_game PRIVATE /W4 /WX)
+else()
+    target_compile_options(rpg_game PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+
+# Debug symbols
+set(CMAKE_BUILD_TYPE Debug)
